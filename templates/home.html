@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Protected App - Django Keycloak POC{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h1>Protected Page</h1>
+    <p>Welcome, <strong>{{ user.email|default:user.username }}</strong>.</p>
+    <p>This session is authenticated by Keycloak.</p>
+
+    <h2>ID Token Claims</h2>
+    <pre>{{ id_token_claims }}</pre>
+
+    <p><a href="{% url 'logout' %}">Sign out</a></p>
+  </div>
+{% endblock %}
